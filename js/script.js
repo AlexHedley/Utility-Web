@@ -544,6 +544,25 @@ $('#btnBinaryClear').click(function() {
 
 // Time Converter
 
+function convertDuration(value, fromMs, toMs) {
+    if (!Number.isFinite(value)) return '';
+
+    // Convert by a single factor to avoid overflowing an intermediate millisecond value.
+    var result = fromMs > toMs ? value * (fromMs / toMs) : value / (toMs / fromMs);
+    return Number.isFinite(result) ? String(result) : 'Value too large';
+}
+
+function updateTimeConverter() {
+    document.getElementById('timeResult').value = convertDuration(
+        document.getElementById('timeValue').valueAsNumber,
+        Number(document.getElementById('timeFrom').value),
+        Number(document.getElementById('timeTo').value)
+    );
+}
+
+$('#timeValue').on('input', updateTimeConverter);
+$('#timeFrom, #timeTo').on('change', updateTimeConverter);
+
 /// ---
 
 // kb - mb - gb Converter
