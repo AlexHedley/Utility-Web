@@ -628,21 +628,34 @@ Ting dummy text of the printing and has been the industry's typesetting. Lorem I
                     <div id="section13">
                         <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
                             <h1 class="h2">Time Converter</h1>
-                            <p>TODO!</p>
                         </div>
                         <div class="container">
-                            <div class="row">
-                                <textarea id="diff" class="form-control"></textarea>
+                            <label for="timeValue">Duration</label>
+                            <input id="timeValue" type="number" step="any" class="form-control" />
+                            <div class="row my-3">
+                                <div class="col-sm">
+                                    <label for="timeFrom">From</label>
+                                    <select id="timeFrom" class="form-control">
+                                        <option value="1" selected>Milliseconds</option>
+                                        <option value="1000">Seconds</option>
+                                        <option value="60000">Minutes</option>
+                                        <option value="3600000">Hours</option>
+                                        <option value="86400000">Days</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm">
+                                    <label for="timeTo">To</label>
+                                    <select id="timeTo" class="form-control">
+                                        <option value="1">Milliseconds</option>
+                                        <option value="1000" selected>Seconds</option>
+                                        <option value="60000">Minutes</option>
+                                        <option value="3600000">Hours</option>
+                                        <option value="86400000">Days</option>
+                                    </select>
+                                </div>
                             </div>
-                            <div class="row">
-                                <button id="btnDiff" name="btnDiff" class="btn btn-success float-right">Swap</button>
-                            </div>
-                            <div class="row">
-                                <textarea id="outputDiff" class="form-control"></textarea>
-                            </div>
-                            <div class="row">
-                                <button id="btnCopyDiff" name="btnCopyDiff" class="btn btn-success float-right"><i class="far fa-copy"></i></button>
-                            </div>
+                            <label for="timeResult">Result</label>
+                            <output id="timeResult" for="timeValue timeFrom timeTo" class="form-control" aria-live="polite"></output>
                         </div>
                     </div>
 
